@@ -1,0 +1,150 @@
+program [2:1] count=16
+  function-definition [2:1] global=false
+    identifier: identifier [2:13] name="myPrintF"
+    def: function-definition-value [2:21] params=2
+      param: identifier [2:22] name="format"
+      param: identifier [2:30] name="vargs"
+      body: block [3:1] count=2
+        expression [4:5]
+          lhs: expression-postfix [4:5] op=TOK_NONE
+            lhs: expression-identifier [4:5] accessor_count=1
+              identifier: identifier [4:5] name="io"
+              accessor: accessor-member [4:7]
+                identifier: identifier [4:8] name="print"
+            accessor: accessor-call [4:13]
+        numeric-iteration [6:5]
+          init: variable-definition-statement [6:10] global=false
+            identifier: identifier [6:18] name="i"
+            expression: expression [6:22]
+              lhs: expression-primary [6:22]
+                expression: literal [6:22] type=TOK_INT32 value=0
+          condition: expression [6:25]
+            lhs: expression-comparison [6:25] op=TOK_LESS_THAN
+              lhs: expression-identifier [6:25] accessor_count=0
+                identifier: identifier [6:25] name="i"
+              rhs: expression-identifier [6:29] accessor_count=1
+                identifier: identifier [6:29] name="vargs"
+                accessor: accessor-member [6:34]
+                  identifier: identifier [6:35] name="length"
+          increment: expression-postfix [6:43] op=TOK_PLUS_PLUS
+            lhs: expression-identifier [6:43] accessor_count=0
+              identifier: identifier [6:43] name="i"
+          block: block [7:5] count=1
+            expression [8:9]
+              lhs: expression-postfix [8:9] op=TOK_NONE
+                lhs: expression-identifier [8:9] accessor_count=1
+                  identifier: identifier [8:9] name="io"
+                  accessor: accessor-member [8:11]
+                    identifier: identifier [8:12] name="print"
+                accessor: accessor-call [8:17]
+  variable-definition-statement [13:1] global=false
+    identifier: identifier [13:9] name="chained"
+    expression: expression [13:19]
+      lhs: expression-identifier [13:19] accessor_count=3
+        identifier: identifier [13:19] name="obj"
+        accessor: accessor-member [13:22]
+          identifier: identifier [13:23] name="field"
+        accessor: accessor-index [13:28]
+          expression: expression [13:29]
+            lhs: expression-primary [13:29]
+              expression: literal [13:29] type=TOK_INT32 value=0
+        accessor: accessor-member [13:31]
+          identifier: identifier [13:32] name="other"
+  variable-definition-statement [16:1] global=false
+    identifier: identifier [16:9] name="multi_arg_call"
+    expression: expression [16:26]
+      lhs: expression-postfix [16:26] op=TOK_NONE
+        lhs: expression-identifier [16:26] accessor_count=0
+          identifier: identifier [16:26] name="foo"
+        accessor: accessor-call [16:29]
+  variable-definition-statement [19:1] global=false
+    identifier: identifier [19:9] name="call_after_index"
+    expression: expression [19:28]
+      lhs: expression-postfix [19:28] op=TOK_NONE
+        lhs: expression-identifier [19:28] accessor_count=1
+          identifier: identifier [19:28] name="arr"
+          accessor: accessor-index [19:31]
+            expression: expression [19:32]
+              lhs: expression-primary [19:32]
+                expression: literal [19:32] type=TOK_INT32 value=0
+        accessor: accessor-call [19:34]
+  variable-definition-statement [22:1] global=false
+    identifier: identifier [22:9] name="member_after_call"
+    expression: expression [22:29]
+      lhs: expression-postfix [22:29] op=TOK_NONE
+        lhs: expression-identifier [22:29] accessor_count=0
+          identifier: identifier [22:29] name="foo"
+        accessor: accessor-call [22:32]
+        accessor: accessor-member [22:35]
+          identifier: identifier [22:36] name="field"
+  variable-definition-statement [23:1] global=false
+    identifier: identifier [23:9] name="index_after_call"
+    expression: expression [23:28]
+      lhs: expression-postfix [23:28] op=TOK_NONE
+        lhs: expression-identifier [23:28] accessor_count=0
+          identifier: identifier [23:28] name="foo"
+        accessor: accessor-call [23:31]
+        accessor: accessor-index [23:34]
+          expression: expression [23:35]
+            lhs: expression-primary [23:35]
+              expression: literal [23:35] type=TOK_INT32 value=0
+  expression [26:1]
+    lhs: expression-postfix [26:1] op=TOK_NONE
+      lhs: expression-identifier [26:1] accessor_count=0
+        identifier: identifier [26:1] name="foo"
+      accessor: accessor-call [26:4]
+      accessor: accessor-call [26:7]
+  expression [27:1]
+    lhs: expression-postfix [27:1] op=TOK_NONE
+      lhs: expression-identifier [27:1] accessor_count=1
+        identifier: identifier [27:1] name="a"
+        accessor: accessor-member [27:2]
+          identifier: identifier [27:3] name="b"
+      accessor: accessor-call [27:4]
+      accessor: accessor-member [27:7]
+        identifier: identifier [27:8] name="c"
+      accessor: accessor-call [27:9]
+  variable-definition-statement [30:1] global=false
+    identifier: identifier [30:9] name="pre_member"
+    expression: expression [30:22]
+      lhs: expression-unary [30:22] op=TOK_PLUS_PLUS
+        rhs: expression-identifier [30:24] accessor_count=1
+          identifier: identifier [30:24] name="obj"
+          accessor: accessor-member [30:27]
+            identifier: identifier [30:28] name="field"
+  variable-definition-statement [31:1] global=false
+    identifier: identifier [31:9] name="post_member"
+    expression: expression [31:23]
+      lhs: expression-postfix [31:23] op=TOK_PLUS_PLUS
+        lhs: expression-identifier [31:23] accessor_count=1
+          identifier: identifier [31:23] name="obj"
+          accessor: accessor-member [31:26]
+            identifier: identifier [31:27] name="field"
+  variable-definition-statement [34:1] global=false
+    identifier: identifier [34:9] name="post_index"
+    expression: expression [34:22]
+      lhs: expression-postfix [34:22] op=TOK_MINUS_MINUS
+        lhs: expression-identifier [34:22] accessor_count=1
+          identifier: identifier [34:22] name="obj"
+          accessor: accessor-index [34:25]
+            expression: expression [34:26]
+              lhs: expression-primary [34:26]
+                expression: literal [34:26] type=TOK_INT32 value=0
+  variable-definition-statement [37:1] global=false
+    identifier: identifier [37:9] name="mySpecialVar"
+    expression: expression [37:24]
+      lhs: expression-primary [37:24]
+        expression: literal [37:24] type=TOK_STRING value="foo"
+  is-set-statement [38:1]
+    identifier: expression-identifier [38:7] accessor_count=0
+      identifier: identifier [38:7] name="mySpecialVar"
+  variable-unset-statement [39:1] global=false
+    identifier: identifier [39:11] name="mySpecialVar"
+  is-set-statement [40:1]
+    identifier: expression-identifier [40:7] accessor_count=0
+      identifier: identifier [40:7] name="mySpecialVar"
+  is-set-statement [43:1]
+    identifier: expression-identifier [43:7] accessor_count=1
+      identifier: identifier [43:7] name="obj"
+      accessor: accessor-member [43:10]
+        identifier: identifier [43:11] name="field"

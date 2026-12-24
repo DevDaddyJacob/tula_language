@@ -43,4 +43,5 @@ program [1:1] count=9
   variable-unset-statement [10:1] global=true
     identifier: identifier [10:18] name="y"
   is-set-statement [12:1]
-    identifier: identifier [12:7] name="local_var_name"
+    identifier: expression-identifier [12:7] accessor_count=0
+      identifier: identifier [12:7] name="local_var_name"

@@ -1847,7 +1847,7 @@ static bool ast_stmt_is_set(parser_t* parser, ast_node_t** out)
 
 
 	/* Read identifier */
-	if (!ast_identifier(parser, &(*out)->as.isSet.identifier))
+	if (!ast_expr_ident(parser, &(*out)->as.isSet.identifier))
 	{
 		/*
 		 * If the parsed ast is not an error but failed, this ast
@@ -1861,6 +1861,10 @@ static bool ast_stmt_is_set(parser_t* parser, ast_node_t** out)
 				parser,
 				"is set statement identifier parse failed"
 			);
+		}
+		else
+		{
+			*out = (*out)->as.isSet.identifier;
 		}
 
 		return false;

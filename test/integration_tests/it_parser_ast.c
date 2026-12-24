@@ -47,7 +47,7 @@ DEFINE_TULAD_TEST_PARSER(_syntax_err_unterminated_string)
 int main(void) {
 	UNITY_BEGIN();
 
-	// RUN_TEST(test_parser_accessors);
+	RUN_TEST(test_parser_accessors);
 	RUN_TEST(test_parser_comparison);
 	// RUN_TEST(test_parser_control_flow);
 	RUN_TEST(test_parser_functions);
