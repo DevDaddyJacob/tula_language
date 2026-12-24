@@ -1,0 +1,310 @@
+program [2:1] count=45
+  variable-definition-statement [2:1] global=false
+    identifier: identifier [2:9] name="n_int8"
+    expression: expression [2:18]
+      lhs: expression-primary [2:18]
+        expression: literal [2:18] type=TOK_INT8 value=72
+  variable-definition-statement [3:1] global=false
+    identifier: identifier [3:9] name="n_int8_neg"
+    expression: expression [3:22]
+      lhs: expression-primary [3:22]
+        expression: literal [3:22] type=TOK_INT8 value=-72
+  variable-definition-statement [6:1] global=false
+    identifier: identifier [6:9] name="n_uint8"
+    expression: expression [6:19]
+      lhs: expression-primary [6:19]
+        expression: literal [6:19] type=TOK_UINT8 value=72
+  variable-definition-statement [9:1] global=false
+    identifier: identifier [9:9] name="n_int16"
+    expression: expression [9:19]
+      lhs: expression-primary [9:19]
+        expression: literal [9:19] type=TOK_INT16 value=72
+  variable-definition-statement [10:1] global=false
+    identifier: identifier [10:9] name="n_int16_neg"
+    expression: expression [10:23]
+      lhs: expression-primary [10:23]
+        expression: literal [10:23] type=TOK_INT16 value=-72
+  variable-definition-statement [13:1] global=false
+    identifier: identifier [13:9] name="n_uint16"
+    expression: expression [13:20]
+      lhs: expression-primary [13:20]
+        expression: literal [13:20] type=TOK_UINT16 value=72
+  variable-definition-statement [16:1] global=false
+    identifier: identifier [16:9] name="n_int32"
+    expression: expression [16:19]
+      lhs: expression-primary [16:19]
+        expression: literal [16:19] type=TOK_INT32 value=72
+  variable-definition-statement [17:1] global=false
+    identifier: identifier [17:9] name="n_int32_neg"
+    expression: expression [17:23]
+      lhs: expression-primary [17:23]
+        expression: literal [17:23] type=TOK_INT32 value=-72
+  variable-definition-statement [20:1] global=false
+    identifier: identifier [20:9] name="n_uint32"
+    expression: expression [20:20]
+      lhs: expression-primary [20:20]
+        expression: literal [20:20] type=TOK_UINT32 value=72
+  variable-definition-statement [23:1] global=false
+    identifier: identifier [23:9] name="n_int64"
+    expression: expression [23:19]
+      lhs: expression-primary [23:19]
+        expression: literal [23:19] type=TOK_INT64 value=72
+  variable-definition-statement [24:1] global=false
+    identifier: identifier [24:9] name="n_int64_neg"
+    expression: expression [24:23]
+      lhs: expression-primary [24:23]
+        expression: literal [24:23] type=TOK_INT64 value=-72
+  variable-definition-statement [27:1] global=false
+    identifier: identifier [27:9] name="n_uint64"
+    expression: expression [27:20]
+      lhs: expression-primary [27:20]
+        expression: literal [27:20] type=TOK_UINT64 value=72
+  variable-definition-statement [30:1] global=false
+    identifier: identifier [30:9] name="n_float"
+    expression: expression [30:19]
+      lhs: expression-primary [30:19]
+        expression: literal [30:19] type=TOK_FLOAT value=3.140000
+  variable-definition-statement [31:1] global=false
+    identifier: identifier [31:9] name="n_float_neg"
+    expression: expression [31:23]
+      lhs: expression-primary [31:23]
+        expression: literal [31:23] type=TOK_FLOAT value=-3.140000
+  variable-definition-statement [34:1] global=false
+    identifier: identifier [34:9] name="n_double"
+    expression: expression [34:20]
+      lhs: expression-primary [34:20]
+        expression: literal [34:20] type=TOK_DOUBLE value=3.140000
+  variable-definition-statement [35:1] global=false
+    identifier: identifier [35:9] name="n_double_neg"
+    expression: expression [35:24]
+      lhs: expression-primary [35:24]
+        expression: literal [35:24] type=TOK_DOUBLE value=-3.140000
+  variable-definition-statement [38:1] global=false
+    identifier: identifier [38:9] name="n_float_leading_dot"
+    expression: expression [38:31]
+      lhs: expression-primary [38:31]
+        expression: literal [38:31] type=TOK_FLOAT value=0.500000
+  variable-definition-statement [39:1] global=false
+    identifier: identifier [39:9] name="n_double_leading_dot"
+    expression: expression [39:32]
+      lhs: expression-primary [39:32]
+        expression: literal [39:32] type=TOK_DOUBLE value=0.500000
+  variable-definition-statement [42:1] global=false
+    identifier: identifier [42:9] name="char_a"
+    expression: expression [42:18]
+      lhs: expression-primary [42:18]
+        expression: literal [42:18] type=TOK_CHAR value='a'
+  variable-definition-statement [43:1] global=false
+    identifier: identifier [43:9] name="char_b"
+    expression: expression [43:18]
+      lhs: expression-primary [43:18]
+        expression: literal [43:18] type=TOK_CHAR value='b'
+  variable-definition-statement [44:1] global=false
+    identifier: identifier [44:9] name="char_c"
+    expression: expression [44:18]
+      lhs: expression-primary [44:18]
+        expression: literal [44:18] type=TOK_CHAR value='c'
+  variable-definition-statement [45:1] global=false
+    identifier: identifier [45:9] name="char_0"
+    expression: expression [45:18]
+      lhs: expression-primary [45:18]
+        expression: literal [45:18] type=TOK_CHAR value='0'
+  variable-definition-statement [46:1] global=false
+    identifier: identifier [46:9] name="char_1"
+    expression: expression [46:18]
+      lhs: expression-primary [46:18]
+        expression: literal [46:18] type=TOK_CHAR value='1'
+  variable-definition-statement [47:1] global=false
+    identifier: identifier [47:9] name="char_9"
+    expression: expression [47:18]
+      lhs: expression-primary [47:18]
+        expression: literal [47:18] type=TOK_CHAR value='9'
+  variable-definition-statement [48:1] global=false
+    identifier: identifier [48:9] name="char_lf"
+    expression: expression [48:19]
+      lhs: expression-primary [48:19]
+        expression: literal [48:19] type=TOK_CHAR value='\n'
+  variable-definition-statement [49:1] global=false
+    identifier: identifier [49:9] name="char_cr"
+    expression: expression [49:19]
+      lhs: expression-primary [49:19]
+        expression: literal [49:19] type=TOK_CHAR value='\r'
+  variable-definition-statement [50:1] global=false
+    identifier: identifier [50:9] name="char_null"
+    expression: expression [50:21]
+      lhs: expression-primary [50:21]
+        expression: literal [50:21] type=TOK_CHAR value='\0'
+  variable-definition-statement [51:1] global=false
+    identifier: identifier [51:9] name="char_backslash"
+    expression: expression [51:26]
+      lhs: expression-primary [51:26]
+        expression: literal [51:26] type=TOK_CHAR value='\'
+  variable-definition-statement [52:1] global=false
+    identifier: identifier [52:9] name="char_quote"
+    expression: expression [52:22]
+      lhs: expression-primary [52:22]
+        expression: literal [52:22] type=TOK_CHAR value='''
+  variable-definition-statement [53:1] global=false
+    identifier: identifier [53:9] name="char_hex_lf"
+    expression: expression [53:23]
+      lhs: expression-primary [53:23]
+        expression: literal [53:23] type=TOK_CHAR value='\n'
+  variable-definition-statement [56:1] global=false
+    identifier: identifier [56:9] name="string_1"
+    expression: expression [56:20]
+      lhs: expression-primary [56:20]
+        expression: literal [56:20] type=TOK_STRING value="apple"
+  variable-definition-statement [57:1] global=false
+    identifier: identifier [57:9] name="string_2"
+    expression: expression [57:20]
+      lhs: expression-primary [57:20]
+        expression: literal [57:20] type=TOK_STRING value="I'm Happy!"
+  variable-definition-statement [58:1] global=false
+    identifier: identifier [58:9] name="string_3"
+    expression: expression [58:20]
+      lhs: expression-primary [58:20]
+        expression: literal [58:20] type=TOK_STRING value="HellonWorld!"
+  variable-definition-statement [59:1] global=false
+    identifier: identifier [59:9] name="string_4"
+    expression: expression [59:20]
+      lhs: expression-primary [59:20]
+        expression: literal [59:20] type=TOK_STRING value="She said "hi""
+  variable-definition-statement [60:1] global=false
+    identifier: identifier [60:9] name="string_5"
+    expression: expression [60:20]
+      lhs: expression-primary [60:20]
+        expression: literal [60:20] type=TOK_STRING value="back\slash"
+  variable-definition-statement [63:1] global=false
+    identifier: identifier [63:9] name="b_true"
+    expression: expression [63:18]
+      lhs: expression-primary [63:18]
+        expression: literal [63:18] type=TOK_TRUE value=true
+  variable-definition-statement [64:1] global=false
+    identifier: identifier [64:9] name="b_false"
+    expression: expression [64:19]
+      lhs: expression-primary [64:19]
+        expression: literal [64:19] type=TOK_FALSE value=false
+  variable-definition-statement [67:1] global=false
+    identifier: identifier [67:9] name="a_empty"
+    expression: expression [67:19]
+      lhs: expression-primary [67:19]
+        expression: array-definition [67:19] count=0
+  variable-definition-statement [68:1] global=false
+    identifier: identifier [68:9] name="a_non_empty"
+    expression: expression [68:23]
+      lhs: expression-primary [68:23]
+        expression: array-definition [68:23] count=5
+          element: expression [68:25]
+            lhs: expression-primary [68:25]
+              expression: literal [68:25] type=TOK_INT32 value=1
+          element: expression [68:28]
+            lhs: expression-primary [68:28]
+              expression: literal [68:28] type=TOK_INT32 value=2
+          element: expression [68:31]
+            lhs: expression-primary [68:31]
+              expression: literal [68:31] type=TOK_INT32 value=3
+          element: expression [68:34]
+            lhs: expression-primary [68:34]
+              expression: literal [68:34] type=TOK_INT32 value=4
+          element: expression [68:37]
+            lhs: expression-primary [68:37]
+              expression: literal [68:37] type=TOK_INT32 value=5
+  variable-definition-statement [69:1] global=false
+    identifier: identifier [69:9] name="a_trailing_comma"
+    expression: expression [69:28]
+      lhs: expression-primary [69:28]
+        expression: array-definition [69:28] count=5
+          element: expression [69:30]
+            lhs: expression-primary [69:30]
+              expression: literal [69:30] type=TOK_INT32 value=1
+          element: expression [69:33]
+            lhs: expression-primary [69:33]
+              expression: literal [69:33] type=TOK_INT32 value=2
+          element: expression [69:36]
+            lhs: expression-primary [69:36]
+              expression: literal [69:36] type=TOK_INT32 value=3
+          element: expression [69:39]
+            lhs: expression-primary [69:39]
+              expression: literal [69:39] type=TOK_INT32 value=4
+          element: expression [69:42]
+            lhs: expression-primary [69:42]
+              expression: literal [69:42] type=TOK_INT32 value=5
+  variable-definition-statement [70:1] global=false
+    identifier: identifier [70:9] name="a_mixed"
+    expression: expression [70:19]
+      lhs: expression-primary [70:19]
+        expression: array-definition [70:19] count=4
+          element: expression [70:21]
+            lhs: expression-primary [70:21]
+              expression: literal [70:21] type=TOK_INT32 value=1
+          element: expression [70:24]
+            lhs: expression-primary [70:24]
+              expression: literal [70:24] type=TOK_STRING value="two"
+          element: expression [70:31]
+            lhs: expression-primary [70:31]
+              expression: literal [70:31] type=TOK_TRUE value=true
+          element: expression [70:37]
+            lhs: expression-identifier [70:37] accessor_count=0
+              identifier: identifier [70:37] name="x"
+  variable-definition-statement [73:1] global=false
+    identifier: identifier [73:9] name="t_empty"
+    expression: expression [73:19]
+      lhs: expression-primary [73:19]
+        expression: table-definition [73:19] count=0
+  variable-definition-statement [74:1] global=false
+    identifier: identifier [74:9] name="t_non_empty"
+    expression: expression [74:23]
+      lhs: expression-primary [74:23]
+        expression: table-definition [74:23] count=2
+          table-field [75:5]
+            key: expression [75:6]
+              lhs: expression-primary [75:6]
+                expression: literal [75:6] type=TOK_STRING value="foo"
+            value: expression [75:15]
+              lhs: expression-primary [75:15]
+                expression: literal [75:15] type=TOK_STRING value="bar"
+          table-field [76:5]
+            key: expression [76:6]
+              lhs: expression-primary [76:6]
+                expression: literal [76:6] type=TOK_STRING value="cat"
+            value: expression [76:15]
+              lhs: expression-primary [76:15]
+                expression: literal [76:15] type=TOK_STRING value="dog"
+  variable-definition-statement [78:1] global=false
+    identifier: identifier [78:9] name="t_int_key"
+    expression: expression [78:21]
+      lhs: expression-primary [78:21]
+        expression: table-definition [78:21] count=2
+          table-field [79:5]
+            key: expression [79:6]
+              lhs: expression-primary [79:6]
+                expression: literal [79:6] type=TOK_INT32 value=1
+            value: expression [79:11]
+              lhs: expression-primary [79:11]
+                expression: literal [79:11] type=TOK_STRING value="one"
+          table-field [80:5]
+            key: expression [80:6]
+              lhs: expression-primary [80:6]
+                expression: literal [80:6] type=TOK_INT32 value=2
+            value: expression [80:11]
+              lhs: expression-primary [80:11]
+                expression: literal [80:11] type=TOK_STRING value="two"
+  variable-definition-statement [82:1] global=false
+    identifier: identifier [82:9] name="t_char_key"
+    expression: expression [82:22]
+      lhs: expression-primary [82:22]
+        expression: table-definition [82:22] count=2
+          table-field [83:5]
+            key: expression [83:6]
+              lhs: expression-primary [83:6]
+                expression: literal [83:6] type=TOK_CHAR value='a'
+            value: expression [83:13]
+              lhs: expression-primary [83:13]
+                expression: literal [83:13] type=TOK_INT32 value=1
+          table-field [84:5]
+            key: expression [84:6]
+              lhs: expression-primary [84:6]
+                expression: literal [84:6] type=TOK_CHAR value='b'
+            value: expression [84:13]
+              lhs: expression-primary [84:13]
+                expression: literal [84:13] type=TOK_INT32 value=2

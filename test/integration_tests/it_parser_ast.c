@@ -52,7 +52,7 @@ int main(void) {
 	RUN_TEST(test_parser_control_flow);
 	RUN_TEST(test_parser_functions);
 	RUN_TEST(test_parser_iteration);
-	// RUN_TEST(test_parser_literals);
+	RUN_TEST(test_parser_literals);
 	// RUN_TEST(test_parser_numeric_iteration_update);
 	// RUN_TEST(test_parser_operators);
 	RUN_TEST(test_parser_variables);
