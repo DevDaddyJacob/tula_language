@@ -3551,9 +3551,91 @@ static bool ast_table_field(parser_t* parser, ast_node_t** out)
 
 static bool ast_array_def(parser_t* parser, ast_node_t** out)
 {
-	/* TODO: Implement */
-	*out = parser_err_unimplemented(parser);
-	return false;
+	const uint32_t line = parser->current->line;
+	const uint32_t column = parser->current->column;
+
+
+	/* Read [ */
+	if (!parser_check_and_advance(parser, TOK_BRACKET_LEFT))
+	{
+		*out = parser_err_syntax(
+			parser,
+			"expected '[' while parsing array definition"
+		);
+
+		return false;
+	}
+
+
+	/* Init AST */
+	*out = ast_node_new(AST_ARRAY_DEF, line, column);
+	arr_ast_node_init(&(*out)->as.arrayDef.elements);
+
+
+	/* An empty array has no elements to read */
+	if (parser_check(parser, TOK_BRACKET_RIGHT))
+	{
+		goto read_right_bracket;
+	}
+
+
+	/* Read the elements */
+	ast_node_t* element = NULL;
+
+read_element:
+	if (!ast_expr(parser, &element))
+	{
+		/*
+		 * If the parsed ast is not an error but failed, this ast
+		 * becomes an error
+		 */
+		if (!IS_AST_ERR(element))
+		{
+			ast_node_destroy(*out);
+
+			*out = parser_err_internal(
+				parser,
+				"array definition element parse failed"
+			);
+		}
+		else
+		{
+			ast_node_destroy(*out);
+
+			*out = element;
+		}
+
+		return false;
+	}
+
+	arr_ast_node_add(&(*out)->as.arrayDef.elements, element);
+
+
+	/* A trailing separator before the closing ']' is allowed */
+	if (parser_check_and_advance(parser, TOK_FIELD_SEPARATOR))
+	{
+		if (!parser_check(parser, TOK_BRACKET_RIGHT))
+		{
+			goto read_element;
+		}
+	}
+
+
+read_right_bracket:
+	/* Read ] */
+	if (!parser_check_and_advance(parser, TOK_BRACKET_RIGHT))
+	{
+		ast_node_destroy(*out);
+
+		*out = parser_err_syntax(
+			parser,
+			"expected ']' while parsing array definition"
+		);
+
+		return false;
+	}
+
+	return true;
 }
 
 
