@@ -63,7 +63,7 @@ int main(const int32_t argc, const char* argv[]) {
 #endif /* TULA_EXE_DEBUG */
 
 #ifdef TULA_EXE_STANDARD
-	// TBD
+	/* TBD */
 #endif /* TULA_EXE_STANDARD */
 
 	teardown();

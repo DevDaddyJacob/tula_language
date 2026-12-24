@@ -17,7 +17,7 @@
 #	endif
 
 #	include <windows.h>
-// ReSharper disable once CppWrongIncludesOrder - Order is required
+/* ReSharper disable once CppWrongIncludesOrder - Order is required */
 #	include <DbgHelp.h>
 #endif /* OS_WINDOWS */
 
