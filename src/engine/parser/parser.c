@@ -3500,7 +3500,7 @@ read_right_paren:
 	/* Read ) */
 	if (!parser_check_and_advance(parser, TOK_PAREN_RIGHT))
 	{
-		*out =  parser_err_internal(
+		*out =  parser_err_syntax(
 			parser,
 			"expected ')' while parsing call accessor statement"
 		);
