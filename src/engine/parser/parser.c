@@ -3535,17 +3535,194 @@ read_right_paren:
 
 static bool ast_table_def(parser_t* parser, ast_node_t** out)
 {
-	/* TODO: Implement */
-	*out = parser_err_unimplemented(parser);
-	return false;
+	const uint32_t line = parser->current->line;
+	const uint32_t column = parser->current->column;
+
+
+	/* Read { */
+	if (!parser_check_and_advance(parser, TOK_BRACE_LEFT))
+	{
+		*out = parser_err_internal(
+			parser,
+			"expected '{' while parsing table definition"
+		);
+
+		return false;
+	}
+
+
+	/* Init AST */
+	*out = ast_node_new(AST_TABLE_DEF, line, column);
+	arr_ast_node_init(&(*out)->as.tableDef.fields);
+
+
+	/* An empty table has no fields to read */
+	if (parser_check(parser, TOK_BRACE_RIGHT))
+	{
+		goto read_right_brace;
+	}
+
+
+	/* Read the fields */
+	ast_node_t* field = NULL;
+
+read_field:
+	if (!ast_table_field(parser, &field))
+	{
+		/*
+		 * If the parsed ast is not an error but failed, this ast
+		 * becomes an error
+		 */
+		if (!IS_AST_ERR(field))
+		{
+			ast_node_destroy(*out);
+
+			*out = parser_err_internal(
+				parser,
+				"table definition field parse failed"
+			);
+		}
+		else
+		{
+			ast_node_destroy(*out);
+
+			*out = field;
+		}
+
+		return false;
+	}
+
+	arr_ast_node_add(&(*out)->as.tableDef.fields, field);
+
+
+	/* A trailing separator before the closing '}' is allowed */
+	if (parser_check_and_advance(parser, TOK_FIELD_SEPARATOR))
+	{
+		if (!parser_check(parser, TOK_BRACE_RIGHT))
+		{
+			goto read_field;
+		}
+	}
+
+
+read_right_brace:
+	/* Read } */
+	if (!parser_check_and_advance(parser, TOK_BRACE_RIGHT))
+	{
+		ast_node_destroy(*out);
+
+		*out = parser_err_syntax(
+			parser,
+			"expected '}' while parsing table definition"
+		);
+
+		return false;
+	}
+
+	return true;
 }
 
 
 static bool ast_table_field(parser_t* parser, ast_node_t** out)
 {
-	/* TODO: Implement */
-	*out = parser_err_unimplemented(parser);
-	return false;
+	const uint32_t line = parser->current->line;
+	const uint32_t column = parser->current->column;
+
+
+	/* Read [ */
+	if (!parser_check_and_advance(parser, TOK_BRACKET_LEFT))
+	{
+		*out = parser_err_internal(
+			parser,
+			"expected '[' while parsing table field"
+		);
+
+		return false;
+	}
+
+
+	/* Init AST */
+	*out = ast_node_new(AST_TABLE_FIELD, line, column);
+
+
+	/* Read the key expression */
+	if (!ast_expr(parser, &(*out)->as.tableField.key))
+	{
+		/*
+		 * If the parsed ast is not an error but failed, this ast
+		 * becomes an error
+		 */
+		if (!IS_AST_ERR((*out)->as.tableField.key))
+		{
+			ast_node_destroy(*out);
+
+			*out = parser_err_internal(
+				parser,
+				"table field key parse failed"
+			);
+		}
+		else
+		{
+			*out = (*out)->as.tableField.key;
+		}
+
+		return false;
+	}
+
+
+	/* Read ] */
+	if (!parser_check_and_advance(parser, TOK_BRACKET_RIGHT))
+	{
+		ast_node_destroy(*out);
+
+		*out = parser_err_syntax(
+			parser,
+			"expected ']' while parsing table field"
+		);
+
+		return false;
+	}
+
+
+	/* Read = */
+	if (!parser_check_and_advance(parser, TOK_EQUAL))
+	{
+		ast_node_destroy(*out);
+
+		*out = parser_err_syntax(
+			parser,
+			"expected '=' while parsing table field"
+		);
+
+		return false;
+	}
+
+
+	/* Read the value expression */
+	if (!ast_expr(parser, &(*out)->as.tableField.value))
+	{
+		/*
+		 * If the parsed ast is not an error but failed, this ast
+		 * becomes an error
+		 */
+		if (!IS_AST_ERR((*out)->as.tableField.value))
+		{
+			ast_node_destroy(*out);
+
+			*out = parser_err_internal(
+				parser,
+				"table field value parse failed"
+			);
+		}
+		else
+		{
+			*out = (*out)->as.tableField.value;
+		}
+
+		return false;
+	}
+
+	return true;
 }
 
 
