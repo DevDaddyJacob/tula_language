@@ -1,0 +1,2 @@
+program [2:1] count=1
+  <error> [2:5] message="Syntax Error: expected 'variable'/'var' while parsing variable set statement"
