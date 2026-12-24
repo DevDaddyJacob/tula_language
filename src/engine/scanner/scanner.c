@@ -1203,6 +1203,16 @@ static token_t* scanner_consume_string(const scanner_t* scanner)
 	}
 
 
+	if (!buf_reader_has_next(scanner->reader))
+	{
+		return token_new_error(
+			scanner->reader->lineNumber,
+			scanner->reader->columnNumber,
+			"Unterminated string literal! Expected closing '\"'."
+		);
+	}
+
+
 	/* Consume the trialing '"' */
 	buf_reader_consume(scanner->reader);
 

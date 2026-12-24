@@ -32,6 +32,8 @@ DEFINE_TULAD_TEST_SCANNER(sample_7)
 DEFINE_TULAD_TEST_SCANNER(sample_8)
 DEFINE_TULAD_TEST_SCANNER(sample_9)
 
+DEFINE_TULAD_TEST_SCANNER(_err_unterminated_string)
+
 int main(void) {
 	UNITY_BEGIN();
 
@@ -45,6 +47,8 @@ int main(void) {
 	RUN_TEST(test_scanner_sample_7);
 	RUN_TEST(test_scanner_sample_8);
 	RUN_TEST(test_scanner_sample_9);
+
+	RUN_TEST(test_scanner__err_unterminated_string);
 
 	return UNITY_END();
 }

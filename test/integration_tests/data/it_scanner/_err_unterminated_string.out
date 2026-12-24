@@ -1,0 +1,2 @@
+<token_t> {type: "TOK_ERROR", line: 3, column: 14, content: "Unterminated string literal! Expected closing '"'.", contentLength: 50}
+<token_t> {type: "TOK_EOS", line: 3, column: 14, content: "(null)", contentLength: 0}

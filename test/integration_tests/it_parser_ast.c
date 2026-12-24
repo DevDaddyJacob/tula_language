@@ -42,9 +42,7 @@ DEFINE_TULAD_TEST_PARSER(_syntax_err_missing_close_brace)
 DEFINE_TULAD_TEST_PARSER(_syntax_err_missing_open_brace)
 DEFINE_TULAD_TEST_PARSER(_syntax_err_set_missing_equals)
 DEFINE_TULAD_TEST_PARSER(_syntax_err_set_missing_var_keyword)
-DEFINE_TULAD_TEST_PARSER(_syntax_err_unexpected_token)
-DEFINE_TULAD_TEST_PARSER(_syntax_err_unterminated_string_leading)
-DEFINE_TULAD_TEST_PARSER(_syntax_err_unterminated_string_nested)
+DEFINE_TULAD_TEST_PARSER(_syntax_err_unterminated_string)
 
 int main(void) {
 	UNITY_BEGIN();
@@ -70,8 +68,7 @@ int main(void) {
 	RUN_TEST(test_parser__syntax_err_missing_open_brace);
 	RUN_TEST(test_parser__syntax_err_set_missing_equals);
 	RUN_TEST(test_parser__syntax_err_set_missing_var_keyword);
-	// RUN_TEST(test_parser__syntax_err_unterminated_string_leading);
-	// RUN_TEST(test_parser__syntax_err_unterminated_string_nested);
+	RUN_TEST(test_parser__syntax_err_unterminated_string);
 
 	return UNITY_END();
 }

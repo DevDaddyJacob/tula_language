@@ -1,0 +1,2 @@
+program [4:1] count=1
+  <error> [4:1] message="Unterminated string literal! Expected closing '"'."
