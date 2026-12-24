@@ -2544,6 +2544,10 @@ static bool ast_expr_mult(parser_t* parser, ast_node_t** out)
 		{
 			op = TOK_SLASH_FWD;
 		}
+		else if (parser_check_and_advance(parser, TOK_PERCENT))
+		{
+			op = TOK_PERCENT;
+		}
 		else
 		{
 			break;

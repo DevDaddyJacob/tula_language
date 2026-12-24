@@ -54,9 +54,9 @@ int main(void) {
 	RUN_TEST(test_parser_iteration);
 	RUN_TEST(test_parser_literals);
 	RUN_TEST(test_parser_numeric_iteration_update);
-	// RUN_TEST(test_parser_operators);
+	RUN_TEST(test_parser_operators);
 	RUN_TEST(test_parser_variables);
-	// RUN_TEST(test_parser_variables_uninitialized);
+	RUN_TEST(test_parser_variables_uninitialized);
 
 	RUN_TEST(test_parser__syntax_err_const_def_missing_equals);
 	RUN_TEST(test_parser__syntax_err_define_unexpected_token);

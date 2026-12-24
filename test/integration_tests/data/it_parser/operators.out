@@ -1,0 +1,267 @@
+program [2:1] count=32
+  variable-definition-statement [2:1] global=false
+    identifier: identifier [2:9] name="op_sum"
+    expression: expression [2:18]
+      lhs: expression-additive [2:18] op=TOK_PLUS
+        lhs: expression-primary [2:18]
+          expression: literal [2:18] type=TOK_INT32 value=10
+        rhs: expression-primary [2:23]
+          expression: literal [2:23] type=TOK_INT32 value=3
+  variable-definition-statement [3:1] global=false
+    identifier: identifier [3:9] name="op_sub"
+    expression: expression [3:18]
+      lhs: expression-additive [3:18] op=TOK_MINUS
+        lhs: expression-primary [3:18]
+          expression: literal [3:18] type=TOK_INT32 value=10
+        rhs: expression-primary [3:23]
+          expression: literal [3:23] type=TOK_INT32 value=3
+  variable-definition-statement [6:1] global=false
+    identifier: identifier [6:9] name="op_prod"
+    expression: expression [6:19]
+      lhs: expression-multiplicative [6:19] op=TOK_STAR
+        lhs: expression-primary [6:19]
+          expression: literal [6:19] type=TOK_INT32 value=10
+        rhs: expression-primary [6:24]
+          expression: literal [6:24] type=TOK_INT32 value=3
+  variable-definition-statement [7:1] global=false
+    identifier: identifier [7:9] name="op_div"
+    expression: expression [7:18]
+      lhs: expression-multiplicative [7:18] op=TOK_SLASH_FWD
+        lhs: expression-primary [7:18]
+          expression: literal [7:18] type=TOK_INT32 value=10
+        rhs: expression-primary [7:23]
+          expression: literal [7:23] type=TOK_INT32 value=3
+  variable-definition-statement [8:1] global=false
+    identifier: identifier [8:9] name="op_mod"
+    expression: expression [8:18]
+      lhs: expression-multiplicative [8:18] op=TOK_PERCENT
+        lhs: expression-primary [8:18]
+          expression: literal [8:18] type=TOK_INT32 value=10
+        rhs: expression-primary [8:23]
+          expression: literal [8:23] type=TOK_INT32 value=3
+  variable-definition-statement [11:1] global=false
+    identifier: identifier [11:9] name="op_expo"
+    expression: expression [11:19]
+      lhs: expression-exponent [11:19]
+        lhs: expression-primary [11:19]
+          expression: literal [11:19] type=TOK_INT32 value=2
+        rhs: expression-primary [11:23]
+          expression: literal [11:23] type=TOK_INT32 value=10
+  variable-definition-statement [14:1] global=false
+    identifier: identifier [14:9] name="op_neg"
+    expression: expression [14:18]
+      lhs: expression-primary [14:18]
+        expression: literal [14:18] type=TOK_INT32 value=-72
+  variable-definition-statement [17:1] global=false
+    identifier: identifier [17:9] name="op_init"
+    expression: expression [17:19]
+      lhs: expression-primary [17:19]
+        expression: literal [17:19] type=TOK_INT32 value=72
+  expression [18:1]
+    lhs: expression-postfix [18:1] op=TOK_PLUS_PLUS
+      lhs: expression-identifier [18:1] accessor_count=0
+        identifier: identifier [18:1] name="op_init"
+  expression [19:1]
+    lhs: expression-postfix [19:1] op=TOK_MINUS_MINUS
+      lhs: expression-identifier [19:1] accessor_count=0
+        identifier: identifier [19:1] name="op_init"
+  expression [22:1]
+    lhs: expression-unary [22:1] op=TOK_MINUS_MINUS
+      rhs: expression-identifier [23:3] accessor_count=0
+        identifier: identifier [23:3] name="op_init"
+  variable-definition-statement [26:1] global=false
+    identifier: identifier [26:9] name="rel_eq"
+    expression: expression [26:18]
+      lhs: expression-equality [26:18] op=TOK_EQUAL_EQUAL
+        lhs: expression-primary [26:18]
+          expression: literal [26:18] type=TOK_INT32 value=1
+        rhs: expression-primary [26:23]
+          expression: literal [26:23] type=TOK_INT32 value=1
+  variable-definition-statement [27:1] global=false
+    identifier: identifier [27:9] name="rel_neq"
+    expression: expression [27:19]
+      lhs: expression-equality [27:19] op=TOK_EXCLAM_EQUAL
+        lhs: expression-primary [27:19]
+          expression: literal [27:19] type=TOK_INT32 value=1
+        rhs: expression-primary [27:24]
+          expression: literal [27:24] type=TOK_INT32 value=1
+  variable-definition-statement [30:1] global=false
+    identifier: identifier [30:9] name="rel_gt"
+    expression: expression [30:18]
+      lhs: expression-comparison [30:18] op=TOK_GREATER_THAN
+        lhs: expression-primary [30:18]
+          expression: literal [30:18] type=TOK_INT32 value=3
+        rhs: expression-primary [30:22]
+          expression: literal [30:22] type=TOK_INT32 value=4
+  variable-definition-statement [31:1] global=false
+    identifier: identifier [31:9] name="rel_lt"
+    expression: expression [31:18]
+      lhs: expression-comparison [31:18] op=TOK_LESS_THAN
+        lhs: expression-primary [31:18]
+          expression: literal [31:18] type=TOK_INT32 value=3
+        rhs: expression-primary [31:22]
+          expression: literal [31:22] type=TOK_INT32 value=4
+  variable-definition-statement [32:1] global=false
+    identifier: identifier [32:9] name="rel_gte"
+    expression: expression [32:19]
+      lhs: expression-comparison [32:19] op=TOK_GT_EQUAL
+        lhs: expression-primary [32:19]
+          expression: literal [32:19] type=TOK_INT32 value=3
+        rhs: expression-primary [32:24]
+          expression: literal [32:24] type=TOK_INT32 value=4
+  variable-definition-statement [33:1] global=false
+    identifier: identifier [33:9] name="rel_lte"
+    expression: expression [33:19]
+      lhs: expression-comparison [33:19] op=TOK_LT_EQUAL
+        lhs: expression-primary [33:19]
+          expression: literal [33:19] type=TOK_INT32 value=3
+        rhs: expression-primary [33:24]
+          expression: literal [33:24] type=TOK_INT32 value=4
+  variable-definition-statement [36:1] global=false
+    identifier: identifier [36:9] name="log_and"
+    expression: expression [36:19]
+      lhs: expression-logical-and [36:19]
+        lhs: expression-primary [36:19]
+          expression: literal [36:19] type=TOK_TRUE value=true
+        rhs: expression-primary [36:28]
+          expression: literal [36:28] type=TOK_FALSE value=false
+  variable-definition-statement [37:1] global=false
+    identifier: identifier [37:9] name="log_or"
+    expression: expression [37:18]
+      lhs: expression-logical-or [37:18]
+        lhs: expression-primary [37:18]
+          expression: literal [37:18] type=TOK_TRUE value=true
+        rhs: expression-primary [37:26]
+          expression: literal [37:26] type=TOK_FALSE value=false
+  variable-definition-statement [38:1] global=false
+    identifier: identifier [38:9] name="log_not"
+    expression: expression [38:19]
+      lhs: expression-unary [38:19] op=TOK_NOT
+        rhs: expression-primary [38:23]
+          expression: literal [38:23] type=TOK_TRUE value=true
+  variable-definition-statement [41:1] global=false
+    identifier: identifier [41:9] name="log_not_not"
+    expression: expression [41:23]
+      lhs: expression-unary [41:23] op=TOK_NOT
+        rhs: expression-unary [41:27] op=TOK_NOT
+          rhs: expression-primary [41:31]
+            expression: literal [41:31] type=TOK_TRUE value=true
+  variable-definition-statement [44:1] global=false
+    identifier: identifier [44:9] name="log_not_grouped"
+    expression: expression [44:27]
+      lhs: expression-unary [44:27] op=TOK_NOT
+        rhs: expression-primary [44:31]
+          expression: expression [44:32]
+            lhs: expression-logical-or [44:32]
+              lhs: expression-primary [44:32]
+                expression: literal [44:32] type=TOK_TRUE value=true
+              rhs: expression-primary [44:40]
+                expression: literal [44:40] type=TOK_FALSE value=false
+  variable-definition-statement [47:1] global=false
+    identifier: identifier [47:9] name="log_not_pre_inc"
+    expression: expression [47:27]
+      lhs: expression-unary [47:27] op=TOK_NOT
+        rhs: expression-unary [47:31] op=TOK_PLUS_PLUS
+          rhs: expression-identifier [47:33] accessor_count=0
+            identifier: identifier [47:33] name="op_init"
+  variable-definition-statement [50:1] global=false
+    identifier: identifier [50:9] name="prec_grouping"
+    expression: expression [50:25]
+      lhs: expression-multiplicative [50:25] op=TOK_STAR
+        lhs: expression-primary [50:25]
+          expression: expression [50:26]
+            lhs: expression-additive [50:26] op=TOK_PLUS
+              lhs: expression-primary [50:26]
+                expression: literal [50:26] type=TOK_INT32 value=1
+              rhs: expression-primary [50:30]
+                expression: literal [50:30] type=TOK_INT32 value=2
+        rhs: expression-primary [50:35]
+          expression: literal [50:35] type=TOK_INT32 value=3
+  variable-definition-statement [53:1] global=false
+    identifier: identifier [53:9] name="prec_mult_before_add"
+    expression: expression [53:32]
+      lhs: expression-additive [53:32] op=TOK_PLUS
+        lhs: expression-primary [53:32]
+          expression: literal [53:32] type=TOK_INT32 value=1
+        rhs: expression-multiplicative [53:36] op=TOK_STAR
+          lhs: expression-primary [53:36]
+            expression: literal [53:36] type=TOK_INT32 value=2
+          rhs: expression-primary [53:40]
+            expression: literal [53:40] type=TOK_INT32 value=3
+  variable-definition-statement [56:1] global=false
+    identifier: identifier [56:9] name="prec_expo_before_mult"
+    expression: expression [56:33]
+      lhs: expression-multiplicative [56:33] op=TOK_STAR
+        lhs: expression-primary [56:33]
+          expression: literal [56:33] type=TOK_INT32 value=2
+        rhs: expression-exponent [56:37]
+          lhs: expression-primary [56:37]
+            expression: literal [56:37] type=TOK_INT32 value=3
+          rhs: expression-primary [56:41]
+            expression: literal [56:41] type=TOK_INT32 value=2
+  variable-definition-statement [59:1] global=false
+    identifier: identifier [59:9] name="prec_add_before_comp"
+    expression: expression [59:32]
+      lhs: expression-comparison [59:32] op=TOK_LESS_THAN
+        lhs: expression-additive [59:32] op=TOK_PLUS
+          lhs: expression-primary [59:32]
+            expression: literal [59:32] type=TOK_INT32 value=1
+          rhs: expression-primary [59:36]
+            expression: literal [59:36] type=TOK_INT32 value=1
+        rhs: expression-primary [59:40]
+          expression: literal [59:40] type=TOK_INT32 value=3
+  variable-definition-statement [62:1] global=false
+    identifier: identifier [62:9] name="prec_comp_before_equ"
+    expression: expression [62:32]
+      lhs: expression-equality [62:32] op=TOK_EQUAL_EQUAL
+        lhs: expression-comparison [62:32] op=TOK_LESS_THAN
+          lhs: expression-primary [62:32]
+            expression: literal [62:32] type=TOK_INT32 value=1
+          rhs: expression-primary [62:36]
+            expression: literal [62:36] type=TOK_INT32 value=2
+        rhs: expression-primary [62:41]
+          expression: literal [62:41] type=TOK_TRUE value=true
+  variable-definition-statement [65:1] global=false
+    identifier: identifier [65:9] name="prec_and_before_or"
+    expression: expression [65:30]
+      lhs: expression-logical-or [65:30]
+        lhs: expression-primary [65:30]
+          expression: literal [65:30] type=TOK_TRUE value=true
+        rhs: expression-logical-and [65:38]
+          lhs: expression-primary [65:38]
+            expression: literal [65:38] type=TOK_TRUE value=true
+          rhs: expression-primary [65:47]
+            expression: literal [65:47] type=TOK_FALSE value=false
+  variable-definition-statement [68:1] global=false
+    identifier: identifier [68:9] name="prec_add_left_assoc"
+    expression: expression [68:31]
+      lhs: expression-additive [68:31] op=TOK_MINUS
+        lhs: expression-additive [68:31] op=TOK_MINUS
+          lhs: expression-primary [68:31]
+            expression: literal [68:31] type=TOK_INT32 value=10
+          rhs: expression-primary [68:36]
+            expression: literal [68:36] type=TOK_INT32 value=3
+        rhs: expression-primary [68:40]
+          expression: literal [68:40] type=TOK_INT32 value=2
+  variable-definition-statement [71:1] global=false
+    identifier: identifier [71:9] name="prec_equ_left_assoc"
+    expression: expression [71:31]
+      lhs: expression-equality [71:31] op=TOK_EQUAL_EQUAL
+        lhs: expression-equality [71:31] op=TOK_EQUAL_EQUAL
+          lhs: expression-primary [71:31]
+            expression: literal [71:31] type=TOK_INT32 value=1
+          rhs: expression-primary [71:36]
+            expression: literal [71:36] type=TOK_INT32 value=1
+        rhs: expression-primary [71:41]
+          expression: literal [71:41] type=TOK_TRUE value=true
+  variable-definition-statement [74:1] global=false
+    identifier: identifier [74:9] name="prec_expo_right_assoc"
+    expression: expression [74:33]
+      lhs: expression-exponent [74:33]
+        lhs: expression-primary [74:33]
+          expression: literal [74:33] type=TOK_INT32 value=2
+        rhs: expression-exponent [74:37]
+          lhs: expression-primary [74:37]
+            expression: literal [74:37] type=TOK_INT32 value=3
+          rhs: expression-primary [74:41]
+            expression: literal [74:41] type=TOK_INT32 value=2

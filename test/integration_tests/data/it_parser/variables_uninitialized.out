@@ -1,0 +1,7 @@
+program [2:1] count=2
+  variable-definition-statement [2:1] global=true
+    identifier: identifier [2:16] name="globalDefaultVar"
+    expression: <none>
+  variable-definition-statement [3:1] global=false
+    identifier: identifier [3:9] name="localDefaultVar"
+    expression: <none>
