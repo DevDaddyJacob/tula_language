@@ -2796,7 +2796,7 @@ static bool ast_expr_postfix(parser_t* parser, ast_node_t** out)
 
 			*out = parser_err_syntax(
 				parser,
-				"expected variable, field, or index while parsing "
+				"expected a variable, field, or index while parsing "
 					"increment/decrement expression."
 			);
 
@@ -3463,7 +3463,7 @@ static bool ast_accessor_call(parser_t* parser, ast_node_t** out)
 	bool hasError = false;
 	ast_node_t* expression = NULL;
 
-	if (!parser_check(parser, TOK_IDENT))
+	if (parser_check(parser, TOK_PAREN_RIGHT))
 	{
 		goto read_right_paren;
 	}
