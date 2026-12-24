@@ -845,6 +845,28 @@ static bool ast_stmt_num_iter(parser_t* parser, ast_node_t** out)
 				"numeric iteration statement condition parse failed"
 			);
 		}
+		else
+		{
+			*out = (*out)->as.numericIteration.condition;
+
+			if (
+				str_ends_with(
+					(*out)->as.error.message,
+					"primary expression literal parse failed",
+					strlen((*out)->as.error.message),
+					39
+				)
+			)
+			{
+				ast_node_destroy(*out);
+
+				*out = parser_err_syntax(
+					parser,
+					"expected expression while parsing "
+						"numeric iteration statement"
+				);
+			}
+		}
 
 		return false;
 	}
@@ -884,6 +906,10 @@ static bool ast_stmt_num_iter(parser_t* parser, ast_node_t** out)
 					"numeric iteration statement increment (set) parse failed"
 				);
 			}
+			else
+			{
+				*out = (*out)->as.numericIteration.increment;
+			}
 
 			return false;
 		}
@@ -904,6 +930,10 @@ static bool ast_stmt_num_iter(parser_t* parser, ast_node_t** out)
 					parser,
 					"numeric iteration statement increment (post) parse failed"
 				);
+			}
+			else
+			{
+				*out = (*out)->as.numericIteration.increment;
 			}
 
 			return false;
@@ -951,6 +981,10 @@ static bool ast_stmt_num_iter(parser_t* parser, ast_node_t** out)
 					parser,
 					"numeric iteration statement increment (pre) parse failed"
 				);
+			}
+			else
+			{
+				*out = (*out)->as.numericIteration.increment;
 			}
 
 			return false;

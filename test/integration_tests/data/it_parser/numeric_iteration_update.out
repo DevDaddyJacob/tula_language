@@ -1,0 +1,91 @@
+program [2:1] count=5
+  numeric-iteration [2:1]
+    init: variable-definition-statement [2:6] global=false
+      identifier: identifier [2:14] name="i"
+      expression: expression [2:18]
+        lhs: expression-primary [2:18]
+          expression: literal [2:18] type=TOK_INT32 value=0
+    condition: expression [2:21]
+      lhs: expression-comparison [2:21] op=TOK_LESS_THAN
+        lhs: expression-identifier [2:21] accessor_count=0
+          identifier: identifier [2:21] name="i"
+        rhs: expression-primary [2:25]
+          expression: literal [2:25] type=TOK_INT32 value=10
+    increment: variable-set-statement [2:29] global=false
+      identifier: identifier [2:37] name="i"
+      expression: expression [2:41]
+        lhs: expression-additive [2:41] op=TOK_PLUS
+          lhs: expression-identifier [2:41] accessor_count=0
+            identifier: identifier [2:41] name="i"
+          rhs: expression-primary [2:45]
+            expression: literal [2:45] type=TOK_INT32 value=1
+    block: block [3:1] count=0
+  numeric-iteration [7:1]
+    init: variable-definition-statement [7:6] global=false
+      identifier: identifier [7:14] name="i"
+      expression: expression [7:18]
+        lhs: expression-primary [7:18]
+          expression: literal [7:18] type=TOK_INT32 value=0
+    condition: expression [7:21]
+      lhs: expression-comparison [7:21] op=TOK_LESS_THAN
+        lhs: expression-identifier [7:21] accessor_count=0
+          identifier: identifier [7:21] name="i"
+        rhs: expression-primary [7:25]
+          expression: literal [7:25] type=TOK_INT32 value=10
+    increment: variable-set-statement [7:29] global=true
+      identifier: identifier [7:44] name="i"
+      expression: expression [7:48]
+        lhs: expression-additive [7:48] op=TOK_PLUS
+          lhs: expression-identifier [7:48] accessor_count=0
+            identifier: identifier [7:48] name="i"
+          rhs: expression-primary [7:52]
+            expression: literal [7:52] type=TOK_INT32 value=1
+    block: block [8:1] count=0
+  numeric-iteration [12:1]
+    init: variable-definition-statement [12:6] global=false
+      identifier: identifier [12:14] name="i"
+      expression: expression [12:18]
+        lhs: expression-primary [12:18]
+          expression: literal [12:18] type=TOK_INT32 value=0
+    condition: expression [12:21]
+      lhs: expression-comparison [12:21] op=TOK_LESS_THAN
+        lhs: expression-identifier [12:21] accessor_count=0
+          identifier: identifier [12:21] name="i"
+        rhs: expression-primary [12:25]
+          expression: literal [12:25] type=TOK_INT32 value=10
+    increment: expression-unary [12:29] op=TOK_PLUS_PLUS
+      rhs: expression-identifier [12:31] accessor_count=0
+        identifier: identifier [12:31] name="i"
+    block: block [13:1] count=0
+  numeric-iteration [17:1]
+    init: variable-definition-statement [17:6] global=false
+      identifier: identifier [17:14] name="i"
+      expression: expression [17:18]
+        lhs: expression-primary [17:18]
+          expression: literal [17:18] type=TOK_INT32 value=10
+    condition: expression [17:22]
+      lhs: expression-comparison [17:22] op=TOK_GREATER_THAN
+        lhs: expression-identifier [17:22] accessor_count=0
+          identifier: identifier [17:22] name="i"
+        rhs: expression-primary [17:26]
+          expression: literal [17:26] type=TOK_INT32 value=0
+    increment: expression-unary [17:29] op=TOK_MINUS_MINUS
+      rhs: expression-identifier [17:31] accessor_count=0
+        identifier: identifier [17:31] name="i"
+    block: block [18:1] count=0
+  numeric-iteration [22:1]
+    init: variable-definition-statement [22:6] global=false
+      identifier: identifier [22:14] name="i"
+      expression: expression [22:18]
+        lhs: expression-primary [22:18]
+          expression: literal [22:18] type=TOK_INT32 value=10
+    condition: expression [22:22]
+      lhs: expression-comparison [22:22] op=TOK_GREATER_THAN
+        lhs: expression-identifier [22:22] accessor_count=0
+          identifier: identifier [22:22] name="i"
+        rhs: expression-primary [22:26]
+          expression: literal [22:26] type=TOK_INT32 value=0
+    increment: expression-postfix [22:29] op=TOK_MINUS_MINUS
+      lhs: expression-identifier [22:29] accessor_count=0
+        identifier: identifier [22:29] name="i"
+    block: block [23:1] count=0

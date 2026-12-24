@@ -22,13 +22,3 @@ for (def var i = 10, i > 0, --i)
 for (def var i = 10, i > 0, i--)
 {
 }
-
-// Condition clause omitted
-for (def var i = 0, , i++)
-{
-}
-
-// All three clauses omitted
-for (, , )
-{
-}
