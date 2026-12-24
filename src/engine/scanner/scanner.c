@@ -3,6 +3,7 @@
 #include <string.h>
 
 #include "common/exit.h"
+#include "common/numeric.h"
 #include "common/strings.h"
 
 /*
@@ -836,7 +837,7 @@ static token_t* scanner_consume_number(const scanner_t* scanner)
 			continue;
 		}
 
-		if (1 != charsSeeked && '.' == nextChar)
+		if ('.' == nextChar)
 		{
 			isFloatingPoint = true;
 			continue;
@@ -997,6 +998,14 @@ static token_t* scanner_consume_number(const scanner_t* scanner)
 				break;
 			}
 
+			/*
+			 * BUG: this default treats any character that isn't a digit or
+			 * one of the recognized suffix starts (u/b/s/l/d) as "end of
+			 * number" rather than an error, so e.g. "2.5i8" silently ends
+			 * the number at "2.5" and leaves "i8" to be scanned afterward as
+			 * a separate, unrelated identifier token instead of producing a
+			 * syntax error for the bogus 'i' suffix.
+			 */
 			default:
 			{
 				charsSeeked--;
@@ -1022,7 +1031,7 @@ static token_t* scanner_consume_number(const scanner_t* scanner)
 	 */
 	if (-1 == nextChar && TOTAL_TOKENS == type)
 	{
-		type = TOK_INT32;
+		type = isFloatingPoint ? TOK_FLOAT : TOK_INT32;
 	}
 
 
@@ -1245,8 +1254,83 @@ static token_t* scanner_consume_char(const scanner_t* scanner)
 	/* Don't include the first character (') in the string */
 	buf_reader_consume(scanner->reader);
 
-	char buffer[1] = { 0 };
-	buffer[0] = (char) buf_reader_read(scanner->reader);
+	uint8_t buffer[1] = { 0 };
+	buffer[0] = (uint8_t)buf_reader_read(scanner->reader);
+
+
+	/* Handle escape sequences */
+	if ('\\' == buffer[0])
+	{
+		static const uint8_t escape_map[256] = {
+			['0'] 	= '\0',		/* 0x00 - Null terminator */
+			['a'] 	= '\a',		/* 0x07 - Alert / bell */
+			['b'] 	= '\b',		/* 0x08 - Backspace */
+			['n'] 	= '\n',		/* 0x09 - Horizontal tab */
+			['t'] 	= '\t',		/* 0x0A - Newline (LF) */
+			['v'] 	= '\v',		/* 0x0B - Vertical tab */
+			['f'] 	= '\f',		/* 0x0C - Form feed */
+			['r'] 	= '\r',		/* 0x0D - Carriage return */
+			['"'] 	= '"',		/* 0x22 - Double quote */
+			['\''] 	= '\'',		/* 0x27 - Single quote */
+			['\\'] 	= '\\',		/* 0x5C - Backslash */
+		};
+
+		const uint8_t next = (uint8_t)buf_reader_peek(scanner->reader);
+		if (0 == escape_map[next] && '0' != next && 'x' != next)
+		{
+			return token_new_error(
+				scanner->reader->lineNumber,
+				scanner->reader->columnNumber,
+				"Invalid escape sequence!"
+			);
+		}
+
+		// Handle the escape sequence being a hex byte
+		if ('x' == next)
+		{
+			buf_reader_consume(scanner->reader);
+
+			const int32_t hexHigh = (uint8_t)buf_reader_read(scanner->reader);
+			if (!char_is_hex(hexHigh))
+			{
+				char errMsg[57] = "Invalid escape sequence! "
+					  "Expected hex character, got ' '.";
+				errMsg[54] = (char)hexHigh;
+
+				return token_new_error(
+					scanner->reader->lineNumber,
+					scanner->reader->columnNumber,
+					errMsg
+				);
+			}
+
+
+			const uint8_t hexLow = (uint8_t)buf_reader_read(scanner->reader);
+			if (!char_is_hex(hexLow))
+			{
+				char errMsg[57] = "Invalid escape sequence! "
+					  "Expected hex character, got ' '.";
+				errMsg[54] = (char)hexLow;
+
+				return token_new_error(
+					scanner->reader->lineNumber,
+					scanner->reader->columnNumber,
+					errMsg
+				);
+			}
+
+			buffer[0] = (uint8_t)
+				((hex_nibble(hexHigh) << 4) | hex_nibble(hexLow));
+		}
+
+
+		if (0 != escape_map[next] || '0' == next)
+		{
+			buffer[0] = escape_map[next];
+			buf_reader_consume(scanner->reader);
+		}
+	}
+
 
 	if ('\'' != buf_reader_peek(scanner->reader))
 	{
@@ -1369,6 +1453,11 @@ const token_t* scanner_read_next(scanner_t* scanner)
 		CONSUME_TOKEN(scanner_consume_number(scanner));
 	}
 
+	if ('.' == nextChar && char_is_digit(buf_reader_peek_n(scanner->reader, 1)))
+	{
+		CONSUME_TOKEN(scanner_consume_number(scanner));
+	}
+
 	switch (nextChar)
 	{
 		case '\0':
@@ -1465,7 +1554,13 @@ const token_t* scanner_read_next(scanner_t* scanner)
 				));
 			}
 
-			if (char_is_digit(buf_reader_peek_n(scanner->reader, 1)))
+			if (
+				char_is_digit(buf_reader_peek_n(scanner->reader, 1))
+				|| (
+					'.' == buf_reader_peek_n(scanner->reader, 1)
+					&& char_is_digit(buf_reader_peek_n(scanner->reader, 2))
+				)
+			)
 			{
 				CONSUME_TOKEN(scanner_consume_number(scanner));
 			}

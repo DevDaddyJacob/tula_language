@@ -337,6 +337,88 @@ void test_str_to_uint64_invalid_non_numeric(void) {
 
 
 /* -------------------------------------------------------------------------
+ * str_to_float
+ * ------------------------------------------------------------------------- */
+
+void test_str_to_float_valid_positive(void) {
+    float out = 0;
+    TEST_ASSERT_EQUAL_UINT8(NUM_CONV_OK, str_to_float("3.14", &out));
+    TEST_ASSERT_EQUAL_FLOAT(3.14f, out);
+}
+
+void test_str_to_float_valid_negative(void) {
+    float out = 0;
+    TEST_ASSERT_EQUAL_UINT8(NUM_CONV_OK, str_to_float("-3.14", &out));
+    TEST_ASSERT_EQUAL_FLOAT(-3.14f, out);
+}
+
+void test_str_to_float_valid_whole_number(void) {
+    float out = 0;
+    TEST_ASSERT_EQUAL_UINT8(NUM_CONV_OK, str_to_float("100", &out));
+    TEST_ASSERT_EQUAL_FLOAT(100.0f, out);
+}
+
+void test_str_to_float_exceeds_range(void) {
+    float out = 0;
+    TEST_ASSERT_EQUAL_UINT8(
+        NUM_CONV_EXCEEDS_RANGE,
+        str_to_float("1e999", &out)
+    );
+}
+
+void test_str_to_float_invalid_non_numeric(void) {
+    float out = 0;
+    TEST_ASSERT_EQUAL_UINT8(NUM_CONV_INVALID, str_to_float("nope", &out));
+}
+
+void test_str_to_float_invalid_empty(void) {
+    float out = 0;
+    TEST_ASSERT_EQUAL_UINT8(NUM_CONV_INVALID, str_to_float("", &out));
+}
+
+
+/* -------------------------------------------------------------------------
+ * str_to_double
+ * ------------------------------------------------------------------------- */
+
+void test_str_to_double_valid_positive(void) {
+    double out = 0;
+    TEST_ASSERT_EQUAL_UINT8(NUM_CONV_OK, str_to_double("3.14159", &out));
+    TEST_ASSERT_EQUAL_DOUBLE(3.14159, out);
+}
+
+void test_str_to_double_valid_negative(void) {
+    double out = 0;
+    TEST_ASSERT_EQUAL_UINT8(NUM_CONV_OK, str_to_double("-3.14159", &out));
+    TEST_ASSERT_EQUAL_DOUBLE(-3.14159, out);
+}
+
+void test_str_to_double_valid_whole_number(void) {
+    double out = 0;
+    TEST_ASSERT_EQUAL_UINT8(NUM_CONV_OK, str_to_double("100", &out));
+    TEST_ASSERT_EQUAL_DOUBLE(100.0, out);
+}
+
+void test_str_to_double_exceeds_range(void) {
+    double out = 0;
+    TEST_ASSERT_EQUAL_UINT8(
+        NUM_CONV_EXCEEDS_RANGE,
+        str_to_double("1e999", &out)
+    );
+}
+
+void test_str_to_double_invalid_non_numeric(void) {
+    double out = 0;
+    TEST_ASSERT_EQUAL_UINT8(NUM_CONV_INVALID, str_to_double("nope", &out));
+}
+
+void test_str_to_double_invalid_empty(void) {
+    double out = 0;
+    TEST_ASSERT_EQUAL_UINT8(NUM_CONV_INVALID, str_to_double("", &out));
+}
+
+
+/* -------------------------------------------------------------------------
  * main
  * ------------------------------------------------------------------------- */
 
@@ -395,6 +477,20 @@ int main(void) {
     RUN_TEST(test_str_to_uint64_boundary_max);
     RUN_TEST(test_str_to_uint64_exceeds_range);
     RUN_TEST(test_str_to_uint64_invalid_non_numeric);
+
+    RUN_TEST(test_str_to_float_valid_positive);
+    RUN_TEST(test_str_to_float_valid_negative);
+    RUN_TEST(test_str_to_float_valid_whole_number);
+    RUN_TEST(test_str_to_float_exceeds_range);
+    RUN_TEST(test_str_to_float_invalid_non_numeric);
+    RUN_TEST(test_str_to_float_invalid_empty);
+
+    RUN_TEST(test_str_to_double_valid_positive);
+    RUN_TEST(test_str_to_double_valid_negative);
+    RUN_TEST(test_str_to_double_valid_whole_number);
+    RUN_TEST(test_str_to_double_exceeds_range);
+    RUN_TEST(test_str_to_double_invalid_non_numeric);
+    RUN_TEST(test_str_to_double_invalid_empty);
 
     return UNITY_END();
 }

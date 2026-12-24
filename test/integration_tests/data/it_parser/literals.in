@@ -50,6 +50,7 @@ def var char_cr = '\r'
 def var char_null = '\0'
 def var char_backslash = '\\'
 def var char_quote = '\''
+def var char_hex_lf = '\x0A'
 
 // String literals
 def var string_1 = "apple"

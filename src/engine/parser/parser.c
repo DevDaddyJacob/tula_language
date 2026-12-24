@@ -3723,6 +3723,65 @@ static bool ast_literal(parser_t* parser, ast_node_t** out)
 	} while(0);
 /* Macro End */
 
+
+#define HANDLE_FLOATING_LITERAL(												\
+	token, 																		\
+	conv_func, 																	\
+	val_field, 																	\
+	literal_name 																\
+)																				\
+	do {																		\
+		(*out)->as.literal.type = token;										\
+																				\
+		switch (																\
+			conv_func(															\
+				parser->current->content,										\
+				&(*out)->as.literal.value.val_field								\
+			)																	\
+		)																		\
+		{																		\
+			case NUM_CONV_OK:													\
+			{																	\
+				parser_advance(parser);											\
+				return true;													\
+			}																	\
+																				\
+			case NUM_CONV_INVALID:												\
+			{																	\
+				ast_node_destroy(*out);											\
+																				\
+				*out = parser_err_syntax(										\
+					parser,														\
+					"expected floating-point value while parsing "			\
+						literal_name " literal."								\
+				);																\
+																				\
+				parser_advance(parser);											\
+				return false;													\
+			}																	\
+																				\
+			case NUM_CONV_EXCEEDS_RANGE:										\
+			{																	\
+				ast_node_destroy(*out);											\
+																				\
+				*out = parser_err_numeric_range(								\
+					parser,														\
+					"value exceeds " literal_name " range."					\
+				);																\
+																				\
+				parser_advance(parser);											\
+				return false;													\
+			}																	\
+																				\
+			case NUM_CONV_EXCEEDS_MIN:											\
+			case NUM_CONV_EXCEEDS_MAX:											\
+			UNREACHABLE_DEFAULT(break);											\
+		}																		\
+																				\
+		UNREACHABLE_RETURN(false);												\
+	} while(0);
+/* Macro End */
+
 	/* Handle int8 */
 	if (parser_check(parser, TOK_INT8))
 	{
@@ -3832,6 +3891,28 @@ static bool ast_literal(parser_t* parser, ast_node_t** out)
 			"uint64",
 			0,
 			UINT64_MAX
+		)
+	}
+
+	/* Handle float */
+	if (parser_check(parser, TOK_FLOAT))
+	{
+		HANDLE_FLOATING_LITERAL(
+			TOK_FLOAT,
+			str_to_float,
+			t_float,
+			"float"
+		)
+	}
+
+	/* Handle double */
+	if (parser_check(parser, TOK_DOUBLE))
+	{
+		HANDLE_FLOATING_LITERAL(
+			TOK_DOUBLE,
+			str_to_double,
+			t_double,
+			"double"
 		)
 	}
 

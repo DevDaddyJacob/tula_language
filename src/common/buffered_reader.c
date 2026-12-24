@@ -267,7 +267,7 @@ int32_t buf_reader_read(buf_reader_t* reader)
 		}
 	}
 
-	const int32_t ch = (unsigned char)reader->buffer[reader->bufferPosition++];
+	const uint8_t ch = (uint8_t)reader->buffer[reader->bufferPosition++];
 
 	if ('\n' == ch)
 	{
@@ -299,7 +299,7 @@ int32_t buf_reader_peek(buf_reader_t* reader)
 		}
 	}
 
-	return (unsigned char)reader->buffer[reader->bufferPosition];
+	return (uint8_t)reader->buffer[reader->bufferPosition];
 }
 
 
@@ -329,7 +329,7 @@ int32_t buf_reader_peek_n(buf_reader_t* reader, size_t n)
 		}
 	}
 
-	return (unsigned char)reader->buffer[reader->bufferPosition + n];
+	return (uint8_t)reader->buffer[reader->bufferPosition + n];
 }
 
 

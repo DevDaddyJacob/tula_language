@@ -217,6 +217,8 @@ foreach(_target IN LISTS _vendor_targets)
     endif()
 endforeach()
 
+target_compile_definitions(unity PUBLIC UNITY_INCLUDE_DOUBLE)
+
 add_subdirectory(test/integration_tests)
 add_subdirectory(test/regression_tests)
 add_subdirectory(test/unit_tests)

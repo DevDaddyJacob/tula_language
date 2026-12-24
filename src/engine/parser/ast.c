@@ -719,10 +719,66 @@ static void ast_node_print_indented(
 			{
 				case TOK_CHAR:
 				{
-					printf(
-						"value='%c'\n",
-						node->as.literal.value.t_char
-					);
+					switch (node->as.literal.value.t_char)
+					{
+						case '\0':
+						{
+							printf("value='\\0'\n");
+							break;
+						}
+
+						case '\a':
+						{
+							printf("value='\\a'\n");
+							break;
+						}
+
+						case '\b':
+						{
+							printf("value='\\b'\n");
+							break;
+						}
+
+						case '\t':
+						{
+							printf("value='\\t'\n");
+							break;
+						}
+
+						case '\n':
+						{
+							printf("value='\\n'\n");
+							break;
+						}
+
+						case '\v':
+						{
+							printf("value='\\v'\n");
+							break;
+						}
+
+						case '\f':
+						{
+							printf("value='\\f'\n");
+							break;
+						}
+
+						case '\r':
+						{
+							printf("value='\\r'\n");
+							break;
+						}
+
+						default:
+						{
+							printf(
+								"value='%c'\n",
+								node->as.literal.value.t_char
+							);
+							break;
+						}
+					}
+
 					break;
 				}
 

@@ -13,6 +13,10 @@
 #define char_is_whitespace(c) \
 	(' ' == c || '\t' == c || '\n' == c || '\r' == c || '\0' == c)
 
+/* TODO: Add unit tests */
+#define char_is_hex(c) \
+	(char_is_digit(c) || ('a' <= c && 'f' >= c) || ('A' <= c && 'F' >= c))
+
 
 /**
  * \brief           Safely copies a string into a destination buffer, at most

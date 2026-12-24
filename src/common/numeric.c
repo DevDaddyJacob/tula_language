@@ -72,6 +72,28 @@
 		return NUM_CONV_OK;														\
 	} while (0);
 
+
+#define str_to_floating(type, strtofunc, in, out)								\
+	do {																		\
+		char* end;																\
+																				\
+		errno = 0;																\
+		const type dirtyValue = strtofunc(in, &end);							\
+																				\
+		if (end == in) {														\
+			return NUM_CONV_INVALID;											\
+		}																		\
+																				\
+		if (ERANGE == errno)													\
+		{																		\
+			return NUM_CONV_EXCEEDS_RANGE;										\
+		}																		\
+																				\
+		*out = dirtyValue;														\
+																				\
+		return NUM_CONV_OK;														\
+	} while (0);
+
 /*
  * ==================================================
  * Typedefs & Prototypes
@@ -98,6 +120,27 @@
  * Function Definitions
  * ==================================================
 */
+
+int32_t hex_nibble(uint8_t c)
+{
+	if ('0' <= c && '9' >= c)
+	{
+		return c - '0';
+	}
+
+	if ('a' <= c && 'f' >= c)
+	{
+		return c - 'a' + 10;
+	}
+
+	if ('A' <= c && 'F' >= c)
+	{
+		return c - 'A' + 10;
+	}
+
+
+	return -1; // Invalid hex digit
+}
 
 num_conv_status_t str_to_int8(const char* in, int8_t* out)
 {
@@ -144,4 +187,16 @@ num_conv_status_t str_to_int64(const char* in, int64_t* out)
 num_conv_status_t str_to_uint64(const char* in, uint64_t* out)
 {
 	str_to_unsigned(uint64_t, in, out, UINT64_MAX);
+}
+
+
+num_conv_status_t str_to_float(const char* in, float* out)
+{
+	str_to_floating(float, strtof, in, out);
+}
+
+
+num_conv_status_t str_to_double(const char* in, double* out)
+{
+	str_to_floating(double, strtod, in, out);
 }
