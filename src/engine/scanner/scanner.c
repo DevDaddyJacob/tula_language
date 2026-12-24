@@ -1331,6 +1331,10 @@ const token_t* scanner_read_next(scanner_t* scanner)
 	}
 
 
+	const uint32_t preSkipLine = scanner->reader->lineNumber;
+	const uint32_t preSkipColumn = scanner->reader->columnNumber;
+
+
 	/* Consume any whitespace at the start */
 	scanner_skip_whitespace(scanner);
 
@@ -1338,10 +1342,7 @@ const token_t* scanner_read_next(scanner_t* scanner)
 	/* Make sure there is still content left */
 	if (!buf_reader_has_next(scanner->reader))
 	{
-		CONSUME_TOKEN(token_new_eos(
-			scanner->reader->lineNumber,
-			scanner->reader->columnNumber
-		));
+		CONSUME_TOKEN(token_new_eos(preSkipLine, preSkipColumn));
 	}
 
 
@@ -1362,10 +1363,7 @@ const token_t* scanner_read_next(scanner_t* scanner)
 	{
 		case '\0':
 		{
-			CONSUME_TOKEN(token_new_eos(
-				scanner->reader->lineNumber,
-				scanner->reader->columnNumber
-			));
+			CONSUME_TOKEN(token_new_eos(preSkipLine, preSkipColumn));
 		}
 
 		case '"':
