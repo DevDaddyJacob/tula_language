@@ -1,0 +1,112 @@
+program [3:1] count=6
+  variable-definition-statement [3:1] global=false
+    identifier: identifier [3:9] name="i"
+    expression: expression [3:13]
+      lhs: expression-primary [3:13]
+        expression: literal [3:13] type=TOK_INT32 value=1
+  conditional-iteration [4:1] do=false
+    condition: expression [4:8]
+      lhs: expression-comparison [4:8] op=TOK_LT_EQUAL
+        lhs: expression-identifier [4:8] accessor_count=0
+          identifier: identifier [4:8] name="i"
+        rhs: expression-primary [4:13]
+          expression: literal [4:13] type=TOK_INT32 value=3
+    block: block [5:1] count=2
+      comparison-statement [6:5]
+        condition: expression [6:9]
+          lhs: expression-equality [6:9] op=TOK_EQUAL_EQUAL
+            lhs: expression-identifier [6:9] accessor_count=0
+              identifier: identifier [6:9] name="i"
+            rhs: expression-primary [6:14]
+              expression: literal [6:14] type=TOK_INT32 value=2
+        block: block [7:5] count=1
+          continue-statement [8:9]
+        else: <none>
+      expression [11:5]
+        lhs: expression-postfix [11:5] op=TOK_PLUS_PLUS
+          lhs: expression-identifier [11:5] accessor_count=0
+            identifier: identifier [11:5] name="i"
+  conditional-iteration [14:1] do=true
+    condition: expression [22:10]
+      lhs: expression-comparison [22:10] op=TOK_GT_EQUAL
+        lhs: expression-identifier [22:10] accessor_count=0
+          identifier: identifier [22:10] name="i"
+        rhs: expression-primary [22:15]
+          expression: literal [22:15] type=TOK_INT32 value=0
+    block: block [15:1] count=2
+      comparison-statement [16:5]
+        condition: expression [16:9]
+          lhs: expression-comparison [16:9] op=TOK_GT_EQUAL
+            lhs: expression-identifier [16:9] accessor_count=0
+              identifier: identifier [16:9] name="i"
+            rhs: expression-primary [16:14]
+              expression: literal [16:14] type=TOK_INT32 value=5
+        block: block [17:5] count=1
+          break-statement [18:9]
+        else: <none>
+      expression [21:5]
+        lhs: expression-postfix [21:5] op=TOK_MINUS_MINUS
+          lhs: expression-identifier [21:5] accessor_count=0
+            identifier: identifier [21:5] name="i"
+  numeric-iteration [24:1]
+    init: variable-definition-statement [24:6] global=false
+      identifier: identifier [24:14] name="j"
+      expression: expression [24:18]
+        lhs: expression-primary [24:18]
+          expression: literal [24:18] type=TOK_INT32 value=0
+    condition: expression [24:21]
+      lhs: expression-comparison [24:21] op=TOK_LESS_THAN
+        lhs: expression-identifier [24:21] accessor_count=0
+          identifier: identifier [24:21] name="j"
+        rhs: expression-primary [24:25]
+          expression: literal [24:25] type=TOK_INT32 value=10
+    increment: expression-postfix [24:29] op=TOK_PLUS_PLUS
+      lhs: expression-identifier [24:29] accessor_count=0
+        identifier: identifier [24:29] name="j"
+    block: block [25:1] count=2
+      comparison-statement [26:5]
+        condition: expression [26:9]
+          lhs: expression-equality [26:9] op=TOK_EQUAL_EQUAL
+            lhs: expression-identifier [26:9] accessor_count=0
+              identifier: identifier [26:9] name="j"
+            rhs: expression-primary [26:14]
+              expression: literal [26:14] type=TOK_INT32 value=2
+        block: block [27:5] count=1
+          continue-statement [28:9]
+        else: <none>
+      comparison-statement [31:5]
+        condition: expression [31:9]
+          lhs: expression-equality [31:9] op=TOK_EQUAL_EQUAL
+            lhs: expression-identifier [31:9] accessor_count=0
+              identifier: identifier [31:9] name="j"
+            rhs: expression-primary [31:14]
+              expression: literal [31:14] type=TOK_INT32 value=4
+        block: block [32:5] count=1
+          break-statement [33:9]
+        else: <none>
+  function-definition [38:1] global=false
+    identifier: identifier [38:10] name="addTwo"
+    def: function-definition-value [38:16] params=2
+      param: identifier [38:17] name="foo"
+      param: identifier [38:22] name="bar"
+      body: block [39:1] count=1
+        return [40:5]
+          value: expression [40:12]
+            lhs: expression-additive [40:12] op=TOK_PLUS
+              lhs: expression-identifier [40:12] accessor_count=0
+                identifier: identifier [40:12] name="foo"
+              rhs: expression-identifier [40:18] accessor_count=0
+                identifier: identifier [40:18] name="bar"
+  function-definition [44:1] global=false
+    identifier: identifier [44:10] name="earlyExit"
+    def: function-definition-value [44:19] params=1
+      param: identifier [44:20] name="foo"
+      body: block [45:1] count=1
+        comparison-statement [46:5]
+          condition: expression [46:9]
+            lhs: expression-identifier [46:9] accessor_count=0
+              identifier: identifier [46:9] name="foo"
+          block: block [47:5] count=1
+            return [48:9]
+              value: <none>
+          else: <none>

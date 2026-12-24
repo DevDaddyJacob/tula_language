@@ -49,7 +49,7 @@ int main(void) {
 
 	RUN_TEST(test_parser_accessors);
 	RUN_TEST(test_parser_comparison);
-	// RUN_TEST(test_parser_control_flow);
+	RUN_TEST(test_parser_control_flow);
 	RUN_TEST(test_parser_functions);
 	RUN_TEST(test_parser_iteration);
 	// RUN_TEST(test_parser_literals);
