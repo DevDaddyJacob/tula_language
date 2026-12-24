@@ -3721,6 +3721,7 @@ static bool ast_literal(parser_t* parser, ast_node_t** out)
 																				\
 		UNREACHABLE_RETURN(false);												\
 	} while(0);
+/* Macro End */
 
 	/* Handle int8 */
 	if (parser_check(parser, TOK_INT8))
