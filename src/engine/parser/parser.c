@@ -1581,8 +1581,12 @@ static bool ast_stmt_var_def_internal(
 
 			*out = parser_err_internal(
 				parser,
-				"constant definition statement identifier parse failed"
+				"variable definition statement identifier parse failed"
 			);
+		}
+		else
+		{
+			*out = (*out)->as.variableDef.identifier;
 		}
 
 		return false;
@@ -1617,6 +1621,10 @@ static bool ast_stmt_var_def_internal(
 				parser,
 				"variable definition statement expression parse failed"
 			);
+		}
+		else
+		{
+			*out = (*out)->as.variableDef.expression;
 		}
 
 		return false;
@@ -1977,6 +1985,10 @@ static bool ast_expr(parser_t* parser, ast_node_t** out)
 				parser,
 				"expression left-hand side parse failed"
 			);
+		}
+		else
+		{
+			*out = (*out)->as.expression.lhs;
 		}
 
 		return false;
@@ -2711,6 +2723,10 @@ static bool ast_expr_unary(parser_t* parser, ast_node_t** out)
 					"unary expression right-hand side parse failed"
 				);
 			}
+			else
+			{
+				*out = rhs;
+			}
 
 			return false;
 		}
@@ -2932,6 +2948,10 @@ static bool ast_expr_primary(parser_t* parser, ast_node_t** out)
 					"primary expression grouping expression parse failed"
 				);
 			}
+			else
+			{
+				*out = (*out)->as.expressionPrimary.expression;
+			}
 
 			return false;
 		}
@@ -2972,6 +2992,10 @@ static bool ast_expr_primary(parser_t* parser, ast_node_t** out)
 					"primary expression table definition parse failed"
 				);
 			}
+			else
+			{
+				*out = (*out)->as.expressionPrimary.expression;
+			}
 
 			return false;
 		}
@@ -2997,6 +3021,10 @@ static bool ast_expr_primary(parser_t* parser, ast_node_t** out)
 					parser,
 					"primary expression array definition parse failed"
 				);
+			}
+			else
+			{
+				*out = (*out)->as.expressionPrimary.expression;
 			}
 
 			return false;
@@ -3035,6 +3063,10 @@ static bool ast_expr_primary(parser_t* parser, ast_node_t** out)
 					"primary expression function definition value parse failed"
 				);
 			}
+			else
+			{
+				*out = (*out)->as.expressionPrimary.expression;
+			}
 
 			return false;
 		}
@@ -3060,6 +3092,10 @@ static bool ast_expr_primary(parser_t* parser, ast_node_t** out)
 					parser,
 					"primary expression isSet statement parse failed"
 				);
+			}
+			else
+			{
+				*out = (*out)->as.expressionPrimary.expression;
 			}
 
 			return false;
@@ -3087,6 +3123,10 @@ static bool ast_expr_primary(parser_t* parser, ast_node_t** out)
 					"primary expression identifier parse failed"
 				);
 			}
+			else
+			{
+				*out = (*out)->as.expressionPrimary.expression;
+			}
 
 			return false;
 		}
@@ -3110,6 +3150,10 @@ static bool ast_expr_primary(parser_t* parser, ast_node_t** out)
 				parser,
 				"primary expression literal parse failed"
 			);
+		}
+		else
+		{
+			*out = (*out)->as.expressionPrimary.expression;
 		}
 
 		return false;
@@ -3258,6 +3302,10 @@ read_right_paren:
 				"function definition value statement body parse failed"
 			);
 		}
+		else
+		{
+			*out = (*out)->as.functionDefValue.body;
+		}
 
 		return false;
 	}
@@ -3304,6 +3352,10 @@ static bool ast_accessor_member(parser_t* parser, ast_node_t** out)
 				"member accessor statement identifier parse failed"
 			);
 		}
+		else
+		{
+			*out = (*out)->as.accessorMember.identifier;
+		}
 
 		return false;
 	}
@@ -3349,6 +3401,10 @@ static bool ast_accessor_index(parser_t* parser, ast_node_t** out)
 				parser,
 				"index accessor statement expression parse failed"
 			);
+		}
+		else
+		{
+			*out = (*out)->as.accessorIndex.expression;
 		}
 
 		return false;
