@@ -1017,6 +1017,10 @@ static bool ast_stmt_num_iter(parser_t* parser, ast_node_t** out)
 				"numeric iteration statement block parse failed"
 			);
 		}
+		else
+		{
+			*out = (*out)->as.numericIteration.block;
+		}
 
 		return false;
 	}
@@ -1147,6 +1151,10 @@ read_block:
 				"conditional iteration statement block parse failed"
 			);
 		}
+		else
+		{
+			*out = (*out)->as.conditionalIteration.block;
+		}
 
 		return false;
 	}
@@ -1247,6 +1255,10 @@ static bool ast_stmt_comp(parser_t* parser, ast_node_t** out)
 				"comparison statement block parse failed"
 			);
 		}
+		else
+		{
+			*out = (*out)->as.comparison.block;
+		}
 
 		return false;
 	}
@@ -1320,6 +1332,11 @@ static bool ast_stmt_comp(parser_t* parser, ast_node_t** out)
 				parser,
 				"comparison statement else block parse failed"
 			);
+		}
+		else
+		{
+			/* TODO: Check if not destroying *out here is a leak */
+			*out = (*elseNode)->as.comparison.block;
 		}
 
 		return false;
