@@ -66,7 +66,7 @@ int main(void) {
 	RUN_TEST(test_parser__syntax_err_grouping_missing_close_paren);
 	RUN_TEST(test_parser__syntax_err_incdec_target_call);
 	RUN_TEST(test_parser__syntax_err_incdec_target_literal);
-	// RUN_TEST(test_parser__syntax_err_missing_close_brace);
+	RUN_TEST(test_parser__syntax_err_missing_close_brace);
 	// RUN_TEST(test_parser__syntax_err_missing_open_brace);
 	// RUN_TEST(test_parser__syntax_err_set_missing_equals);
 	// RUN_TEST(test_parser__syntax_err_set_missing_var_keyword);
